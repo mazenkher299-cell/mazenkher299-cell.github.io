@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mazenkher299-cell.github.io/adaty-tools/sitemap.xml
+Sitemap: https://mazenkher299-cell.github.io/sitemap.xml

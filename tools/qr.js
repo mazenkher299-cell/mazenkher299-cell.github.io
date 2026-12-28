@@ -48,7 +48,7 @@
     switch (activeType) {
       case "url": {
         const val = urlInput.value.trim();
-        return val || "https://mazenkher299-cell.github.io/adaty-tools/";
+        return val || "https://mazenkher299-cell.github.io/";
       }
       case "text":
         return textInput.value.trim();
