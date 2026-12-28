@@ -36,3 +36,13 @@
   applyTheme(theme);
   applyLang(lang);
 })();
+
+/* Email signup module (optional newsletter). Loaded from the site root. */
+(() => {
+  if (document.getElementById("nl-root") || document.querySelector("script[data-nl-signup]")) return;
+  const s = document.createElement("script");
+  s.src = "/newsletter.js";
+  s.defer = true;
+  s.setAttribute("data-nl-signup", "");
+  document.body.appendChild(s);
+})();
