@@ -1,0 +1,31 @@
+name: adsense-setup
+on: push
+permissions:
+  contents: write
+jobs:
+  setup:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add ads.txt and AdSense code
+        run: |
+          git config user.name "adaty-bot"
+          git config user.email "adaty-bot@users.noreply.github.com"
+          printf 'google.com, pub-8315639378400826, DIRECT, f08c47fec0942fa0\n' > ads.txt
+          python3 - <<'PY'
+          import pathlib
+          snippet = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8315639378400826" crossorigin="anonymous"></script>'
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8')
+              if 'ca-pub-8315639378400826' in t:
+                  continue
+              if '</head>' in t:
+                  p.write_text(t.replace('</head>', snippet + '\n</head>', 1), encoding='utf-8')
+                  print('patched', p)
+          PY
+          git add -A
+          git commit -m "Add AdSense verification code and ads.txt" || echo "nothing to commit"
+          git push
