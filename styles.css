@@ -2192,6 +2192,10 @@ html[lang="en"] .lang-block[data-lang="ar"] {
 }
 
 @media print {
+  /* keep the optional email signup out of printed invoices and documents */
+  #nl-root {
+    display: none !important;
+  }
   .inv-brand-footer {
     margin-top: 14px;
     padding-top: 7px;
