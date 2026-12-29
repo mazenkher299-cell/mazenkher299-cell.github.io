@@ -2158,3 +2158,50 @@ html[lang="en"] .lang-block[data-lang="ar"] {
 }
 
 
+
+/* ==========================================================================
+   Invoice credit line (small brand footer inside the exported PDF)
+   ========================================================================== */
+.inv-brand-footer {
+  margin-top: 18px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(15, 118, 110, 0.18);
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.1px;
+}
+.inv-brand-footer a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-decoration: none;
+}
+.inv-brand-footer a:hover {
+  color: #0f766e;
+}
+.inv-brand-footer .inv-brand-url {
+  font-family: var(--font-mono);
+  direction: ltr;
+  font-size: 10px;
+  color: #0f766e;
+  opacity: 0.9;
+}
+
+@media print {
+  .inv-brand-footer {
+    margin-top: 14px;
+    padding-top: 7px;
+    border-top: 1px solid #dbe3ec !important;
+    color: #5b6472 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .inv-brand-footer a,
+  .inv-brand-footer .inv-brand-url {
+    color: #4b5563 !important;
+  }
+}
