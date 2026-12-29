@@ -24,6 +24,14 @@
   const printBtn = document.getElementById("invPrintBtn");
   const waShareBtn = document.getElementById("invWaShareBtn");
 
+  // Site link added to every shared invoice so the client discovers Adaty
+  const SITE_URL = "https://mazenkher299-cell.github.io/";
+  function siteCreditLine() {
+    return document.documentElement.lang === "en"
+      ? `Made with Adaty — free tools for creators: ${SITE_URL}`
+      : `صُنعت هذه الفاتورة بأداتي — أدوات مجانية لصنّاع المحتوى: ${SITE_URL}`;
+  }
+
   // Preview targets
   const pvLogo = document.getElementById("pvInvLogo");
   const pvBizName = document.getElementById("pvInvBizName");
@@ -220,6 +228,8 @@
       `${window.adatyT("invTotal")}: ${fmtMoney(total)}`
     ];
     if (notesInput.value.trim()) lines.push(notesInput.value.trim());
+
+    lines.push("", siteCreditLine());
 
     let phone = clientPhoneInput.value.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/\D/g, "");
     if (phone.startsWith("01") && phone.length === 11) phone = `20${phone.slice(1)}`;
